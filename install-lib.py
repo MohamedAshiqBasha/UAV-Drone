@@ -10,3 +10,16 @@ source venv/bin/activate
 # 3. Install pymavlink, pyserial, and AprilTag detector
 pip install --upgrade pip
 pip install pymavlink pyserial pupil-apriltags
+
+
+//The Pi 3B+ only has 1 GB of RAM, and pupil-apriltags has no prebuilt ARM wheel on PyPI—so pip tries to compile C++ code from scratch, fills up all 1 GB of RAM, and freezes the Pi.
+
+//1. Reboot and increase swap memory (prevents future freezes)
+
+Unplug and replug the power to unfreeze your Pi, then increase the swap file from 100 MB to 2048 MB (2 GB) so it never locks up during builds:
+
+
+sudo dphys-swapfile swapoff
+sudo sed -i 's/CONF_SWAPSIZE=100/CONF_SWAPSIZE=2048/' /etc/dphys-swapfile
+sudo dphys-swapfile setup
+sudo dphys-swapfile swapon
