@@ -17,7 +17,9 @@ WIDTH, HEIGHT = 640, 480
 
 # 1. Connect to Pixhawk
 print("Connecting to Pixhawk...")
-m = mavutil.mavlink_connection(SERIAL_PORT, baud=BAUD_RATE)
+#m = mavutil.mavlink_connection(SERIAL_PORT, baud=BAUD_RATE)
+m = mavutil.mavlink_connection(SERIAL_PORT, baud=BAUD_RATE, source_system=1, source_component=191)
+
 m.wait_heartbeat()
 print("Connected to Pixhawk!")
 
