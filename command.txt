@@ -1,0 +1,14 @@
+sudo nmcli dev wifi connect "YOUR_HOTSPOT_NAME" password "YOUR_HOTSPOT_PASSWORD"
+
+sudo nmcli connection modify "YOUR_HOTSPOT_NAME" connection.autoconnect yes connection.autoconnect-priority 100
+
+
+sudo systemctl enable ssh
+sudo systemctl start ssh
+
+ssh pi@raspberrypi.local
+
+
+python3 -u first_flight.py | tee first_flight_log.txt
+
+  
