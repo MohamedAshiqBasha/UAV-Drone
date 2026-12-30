@@ -72,10 +72,10 @@ except KeyboardInterrupt:
     print("Stopped.")
 
 
-python3 -c "import cv2; d = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11); img = cv2.aruco.generateImageMarker(d, 0, 1000); img = cv2.copyMakeBorder(img, 150, 150, 150, 150, cv2.BORDER_CONSTANT, value=255); cv2.imwrite('apriltag_0.png', img); print('Saved apriltag_0.png!')"
+#python3 -c "import cv2; d = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11); img = cv2.aruco.generateImageMarker(d, 0, 1000); img = cv2.copyMakeBorder(img, 150, 150, 150, 150, cv2.BORDER_CONSTANT, value=255); cv2.imwrite('apriltag_0.png', img); print('Saved apriltag_0.png!')"
 
 
-scp pi@raspberrypi.local:~/apriltag_0.png .
+#scp pi@raspberrypi.local:~/apriltag_0.png .
 
 
-python3 -c "import cv2; d = cv2.aruco.Dictionary_get(cv2.aruco.DICT_APRILTAG_36h11); img = cv2.aruco.drawMarker(d, 0, 1000); img = cv2.copyMakeBorder(img, 150, 150, 150, 150, cv2.BORDER_CONSTANT, value=255); cv2.imwrite('apriltag_0.png', img); print('Saved apriltag_0.png')"
+#python3 -c "import cv2; d = cv2.aruco.Dictionary_get(cv2.aruco.DICT_APRILTAG_36h11); img = cv2.aruco.drawMarker(d, 0, 1000); img = cv2.copyMakeBorder(img, 150, 150, 150, 150, cv2.BORDER_CONSTANT, value=255); cv2.imwrite('apriltag_0.png', img); print('Saved apriltag_0.png')"
