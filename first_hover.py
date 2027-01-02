@@ -580,10 +580,14 @@ try:
 
         check_pixhawk_status(m)
 
-        hb = m.recv_match(
-            type="HEARTBEAT",
-            blocking=False
-        )
+        #hb = m.recv_match(
+        #    type="HEARTBEAT",
+        #    blocking=False
+        #)
+
+        if not m.motors_armed():
+            log_event("LAND", "TOUCHDOWN CONFIRMED: Motors automatically DISARMED on ground!")
+            break
 
         if hb and not (
             hb.base_mode
