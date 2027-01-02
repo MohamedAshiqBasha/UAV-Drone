@@ -11,4 +11,5 @@ ssh pi@raspberrypi.local
 
 python3 -u first_flight.py | tee first_flight_log.txt
 
+find ~ -maxdepth 3 \( -name "*flight*" -o -name "*hover*" -o -name "*apriltag*" \)
   
