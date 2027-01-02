@@ -742,15 +742,16 @@ try:
     while True:
 
         check_pixhawk_status(m)
-
-        #hb = m.recv_match(
-        #    type="HEARTBEAT",
-        #    blocking=False
-        #)
-# Replace the 3-line hb = m.recv_match(...) check in the LAND loop with:
+        
         if not m.motors_armed():
             log_event("LAND", "TOUCHDOWN CONFIRMED: Motors automatically DISARMED on ground!")
             break
+
+        hb = m.recv_match(
+            type="HEARTBEAT",
+            blocking=False
+        )
+
 
 
         if hb and not (
