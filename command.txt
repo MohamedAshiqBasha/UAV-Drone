@@ -13,3 +13,5 @@ python3 -u first_flight.py | tee first_flight_log.txt
 
 find ~ -maxdepth 3 \( -name "*flight*" -o -name "*hover*" -o -name "*apriltag*" \)
   
+ls -la ~/UAV-Drone/hover_photos_20261230_112858 ~/UAV-Drone/hover_photos_20261230_112946
+cat ~/UAV-Drone/hover_photos_20261230_112858/flight_log.txt
